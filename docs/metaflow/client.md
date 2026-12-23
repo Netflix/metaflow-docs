@@ -291,6 +291,22 @@ The Client API relies on a metadata service to gather results appropriately. Met
 supports a local mode (`.metaflow` directory on your filesystem) and a [remote
 mode](https://github.com/Netflix/metaflow-service).
 
+Metaflow uses local metadata by default. Setting `METAFLOW_SERVICE_URL` tells
+Metaflow where the service is, but doesn't switch the provider. To use an existing
+metadata service by default, set both variables before starting Python. Replace the
+example URL with your service endpoint.
+
+```bash
+export METAFLOW_DEFAULT_METADATA=service
+export METAFLOW_SERVICE_URL=https://metadata.example.com
+python -c 'from metaflow import get_metadata; print(get_metadata())'
+```
+
+The output should start with `service@` followed by your URL. This checks which
+provider is selected without testing connectivity to the service.
+
+You can also switch providers within a running Python process:
+
 ```python
 from metaflow import get_metadata, metadata
 
